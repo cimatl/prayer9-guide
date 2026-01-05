@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>기도 학습 교수자 가이드 (모범답 포함)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.8;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 50px;
+            text-align: center;
+            border-bottom: 5px solid #9b59b6;
+        }
+        header h1 { font-size: 2.8em; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.4); }
+        header p { font-size: 1.3em; opacity: 0.95; font-weight: 300; }
+        .meta-box {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 30px;
+            margin: 30px;
+            border-radius: 15px;
+            border-left: 6px solid #e74c3c;
+        }
+        nav {
+            background: #34495e;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-btn {
+            background: white;
+            color: #34495e;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .nav-btn:hover { background: #9b59b6; color: white; transform: translateY(-2px); }
+        .nav-btn.active { background: #e74c3c; color: white; }
+        .content { padding: 50px; }
+        .section { display: none; animation: fadeIn 0.5s; }
+        .section.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .prof-card {
+            background: linear-gradient(135deg, #e8eaf6 0%, #c5cae9 100%);
+            border: 3px solid #5c6bc0;
+            border-radius: 15px;
+            padding: 40px;
+            margin: 30px 0;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        .prof-title { color: #283593; font-size: 1.8em; font-weight: 700; margin-bottom: 20px; }
+        .model-answer {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 5px solid #4caf50;
+        }
+        .model-answer h4 { color: #2e7d32; font-size: 1.4em; margin-bottom: 15px; }
+        .pedagogy-box {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            padding: 30px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 5px solid #ff9800;
+        }
+        .pedagogy-box h4 { color: #e65100; font-size: 1.3em; margin-bottom: 15px; }
+        .warning-prof {
+            background: #ffebee;
+            border-left: 5px solid #c62828;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .warning-prof h4 { color: #c62828; margin-bottom: 10px; }
+        .justice-check {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 5px solid #2e7d32;
+        }
+        .discussion-prompt {
+            background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 5px solid #9c27b0;
+        }
+        .discussion-prompt h4 { color: #6a1b9a; font-size: 1.3em; margin-bottom: 15px; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { padding: 18px; text-align: left; border: 1px solid #ddd; }
+        th { background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%); color: white; }
+        tr:hover { background: #f3e5f5; }
+        .highlight-prof { background: #fff9c4; padding: 3px 8px; border-radius: 4px; font-weight: 600; }
+        blockquote {
+            border-left: 4px solid #9b59b6;
+            padding-left: 20px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #555;
+        }
+        .collapsible {
+            background: #eceff1;
+            color: #263238;
+            cursor: pointer;
+            padding: 18px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 1.1em;
+            font-weight: 600;
+            border-radius: 8px;
+            margin: 10px 0;
+            transition: all 0.3s;
+        }
+        .collapsible:hover { background: #cfd8dc; }
+        .collapsible:after {
+            content: '\002B';
+            color: #263238;
+            font-weight: bold;
+            float: right;
+        }
+        .collapsible.active:after { content: "\2212"; }
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background: white;
+            padding: 0 18px;
+            border-radius: 0 0 8px 8px;
+        }
+        @media print { body { background: white; } .container { box-shadow: none; } nav { display: none; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>👨‍🏫 기도: 조건, 은혜, 고난 탐구</h1>
+            <h2>교수자 가이드 (모범답안 및 교수법)</h2>
+            <p>MetaArchitect v3.3 기반 — Trinitarian Prayer Formation</p>
+        </header>
+
+```
+    <div class="meta-box">
+        <h3>🧭 MetaArchitect 좌표</h3>
+        <p><strong>[2×2]:</strong> Emic-교수자 in Emic-교육공간</p>
+        <p><strong>[7×3]:</strong> Narrative-World | Reader-World – Transitional</p>
+        <p><strong>[MDHC]:</strong> T=Kairotic, S=Transitional, M=Toward-Justice/Toward-God</p>
+        <p><strong>Formation Stage:</strong> S3→S4 (학생), S4 Mentor-Bridge (교수)</p>
+        <p><strong>핵심 긴장:</strong> Conditions (Sizemore) ⟷ Grace (Migliore)</p>
+    </div>
+
+    <nav>
+        <button class="nav-btn active" onclick="showSection('intro')">사용 안내</button>
+        <button class="nav-btn" onclick="showSection('matt6')">마태복음 6:7-8</button>
+        <button class="nav-btn" onclick="showSection('luke18')">누가복음 18:9-14</button>
+        <button class="nav-btn" onclick="showSection('hermeneutics')">해석학 질문들</button>
+        <button class="nav-btn" onclick="showSection('pedagogy')">교수법</button>
+        <button class="nav-btn" onclick="showSection('assessment')">평가</button>
+    </nav>
+
+    <div class="content">
+        <!-- 사용 안내 -->
+        <div id="intro" class="section active">
+            <h2>📘 교수자 가이드 사용 안내</h2>
+
+            <div class="prof-card">
+                <div class="prof-title">🎯 이 가이드의 목적</div>
+                <p>이 수업의 핵심 긴장:</p>
+                <ul style="font-size: 1.1em; line-height: 2; margin: 20px 0;">
+                    <li><strong>사이즈모어 (Conditions):</strong> 효과적인 기도에는 조건이 있다</li>
+                    <li><strong>밀리오레 (Grace):</strong> 기도는 하나님의 은혜로운 초대이다</li>
+                    <li><strong>학생 과제:</strong> 두 관점을 <span class="highlight-prof">씨름하며 통합</span>하기</li>
+                </ul>
+            </div>
+
+            <div class="warning-prof">
+                <h4>⚠️ 중요 교수 자세</h4>
+                <p>이 주제는 <strong>정답이 없습니다</strong>. 오히려:</p>
+                <ul>
+                    <li>✅ 학생들이 신학적 긴장을 <strong>견디도록</strong> 돕기</li>
+                    <li>✅ 양극을 <strong>통합</strong>하되 <strong>섣부른 해결</strong> 경계</li>
+                    <li>✅ 학생의 기도 <strong>경험</strong>을 존중하기</li>
+                    <li>❌ "정답"을 주입하지 않기</li>
+                </ul>
+            </div>
+
+            <div class="justice-check">
+                <h4>⚖️ Justice & Non-Harm 체크</h4>
+                <p><strong>취약 지점:</strong></p>
+                <ul style="line-height: 2;">
+                    <li>⚠️ "조건" 강조 → 응답 못 받은 학생 정죄감</li>
+                    <li>⚠️ "은혜" 강조 → 고난 중인 학생 "순종 불충분" 암시</li>
+                    <li>🛡️ <strong>보호:</strong> 두 관점 모두 진리 담고 있음 명시</li>
+                </ul>
+            </div>
+
+            <div class="prof-card">
+                <div class="prof-title">🗓️ 수업 구조 (권장 90분)</div>
+                <ul style="font-size: 1.1em; line-height: 2;">
+                    <li><strong>10분:</strong> 자기 진단 (개인 작업)</li>
+                    <li><strong>30분:</strong> 주해 탐구 (소그룹, 역할 분담)</li>
+                    <li><strong>30분:</strong> 해석학 대화 (전체 토론)</li>
+                    <li><strong>15분:</strong> 개인 종합 (작성)</li>
+                    <li><strong>5분:</strong> 예수님의 세례 정리</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 마태복음 6:7-8 -->
+        <div id="matt6" class="section">
+            <h2>📖 주해 질문 1: 마태복음 6:7-8</h2>
+
+            <div class="prof-card">
+                <div class="prof-title">📜 본문</div>
+                <blockquote>
+                    "너희는 기도할 때에 이방 사람들처럼 빈말을 되풀이하지 말아라. 그들은 말을 많이 해야 들으실 줄로 생각한다. 그러므로 그들을 닮지 말아라. <strong>너희 아버지께서는, 너희가 구하기도 전에, 무엇이 필요한지 알고 계신다.</strong>"
+                </blockquote>
+                <p>— 마태복음 6:7-8, 새번역</p>
+            </div>
+
+            <div class="prof-card">
+                <div class="prof-title">🔍 핵심 질문</div>
+                <p style="font-size: 1.2em; margin: 20px 0;">
+                    하나님께서 우리가 구하기도 전에 우리의 필요를 이미 알고 계신다면, 왜 예수님은 "구하라"고 명령하시는가?
+                </p>
+                <p style="font-size: 1.1em;">
+                    만일 하나님께 <span class="highlight-prof">정보를 드리는 것</span>이 목적이 아니라면, 간구 기도의 목적은 무엇인가?
+                </p>
+            </div>
+
+            <div class="model-answer">
+                <h4>✅ 모범 답안 (다층적)</h4>
+                
+                <p><strong>A) 관계론적 이해 (Relational):</strong></p>
+                <ul>
+                    <li>기도는 <strong>정보 전달이 아닌 관계 형성</strong></li>
+                    <li>부모는 자녀 필요를 알지만, 자녀가 <strong>말하기를 원함</strong></li>
+                    <li>기도는 <span class="highlight-prof">대화</span> (dialogue), 독백(monologue) 아님</li>
+                </ul>
+
+                <p style="margin-top: 20px;"><strong>B) 형성론적 이해 (Formational):</strong></p>
+                <ul>
+                    <li>기도는 <strong>우리를 변화</strong>시킴 (not 하나님을 설득)</li>
+                    <li>"구하라" = 우리의 <strong>의존성</strong> 고백</li>
+                    <li>과정 자체가 <strong>겸손</strong>과 <strong>신뢰</strong> 형성</li>
+                </ul>
+
+                <p style="margin-top: 20px;"><strong>C) 삼위일체론적 이해 (Trinitarian):</strong></p>
+                <ul>
+                    <li>기도는 <strong>삼위일체적 교제</strong>에 참여</li>
+                    <li>우리는 성령 안에서, 아들을 통하여, 아버지께 기도</li>
+                    <li>하나님은 이미 아시지만, <span class="highlight-prof">우리가 그 관계 안으로 초대받음</span></li>
+                </ul>
+
+                <p style="margin-top: 20px;"><strong>D) 역설적 이해 (Paradoxical):</strong></p>
+                <ul>
+                    <li>하나님은 <strong>주권적</strong>이면서 동시에 <strong>기도에 반응</strong>하심</li>
+                    <li>이것은 <strong>모순이 아닌 신비</strong></li>
+                    <li>인간 논리로 환원 불가</li>
+                </ul>
+            </div>
+
+            <div class="pedagogy-box">
+                <h4>🎓 교수법 팁</h4>
+                <p><strong>소그룹 역할 분담 (4 역할):</strong></p>
+                <ul>
+                    <li><strong>본문 분석가:</strong> "빈말 되풀이" vs "구하라" 긴장 지적</li>
+                    <li><strong>맥락 해석자:</strong> 산상수훈 전체 맥락 (6:5-15)</li>
+                    <li><strong>신학 연결자:</strong> 하나님의 전지성(omniscience) + 기도 응답</li>
+                    <li><strong>비판적 질문자:</strong> "그럼 왜 구하나?" 날카롭게 제기</li>
+                </ul>
+
+                <p style="margin-top: 20px;"><strong>순회 질문:</strong></p>
+                <ul>
+                    <li>"여러분은 기도할 때 '하나님이 이미 아신다'는 생각 때문에 멈춘 적 있나요?"</li>
+                    <li>"그렇다면 왜 계속 기도했나요?"</li>
+                </ul>
+            </div>
+
+            <div class="discussion-prompt">
+                <h4>💬 전체 토론 촉진</h4>
+                <p><strong>Step 1:</strong> 각 그룹 발표 (3분)</p>
+                <p><strong>Step 2:</strong> 교수 질문:
+                    "사이즈모어라면 뭐라고 답할까요? 밀리오레는?"
+                </p>
+                <p><strong>Step 3:</strong> 학생들이 두 관점 연결 시도하도록</p>
+            </div>
+
+            <div class="warning-prof">
+                <h4>⚠️ 피해야 할 답변</h4>
+                <ul>
+                    <li>❌ "기도는 우리를 위한 것이지 하나님을 위한 것이 아니다" (이원론)</li>
+                    <li>❌ "기도는 형식일 뿐이다" (공허한 의례)</li>
+                    <li>❌ "하나님은 기도 없이도 주신다" (기도 무용론)</li>
+                </ul>
+                <p><strong>대신:</strong> "기도는 신비입니다. 하나님은 주권적이면서도 우리의 기도를 기다리십니다."</p>
+            </div>
+        </div>
+
+        <!-- 누가복음 18:9-14 -->
+        <div id="luke18" class="section">
+            <h2>📖 주해 질문 2: 누가복음 18:9-14</h2>
+
+            <div class="prof-card">
+                <div class="prof-title">📜 본문 요약</div>
+                <p><strong>바리새인:</strong> 긴 기도, 자기 의로움 나열, 금식·십일조 언급</p>
+                <p><strong>세리:</strong> "하나님, 죄인인 이 사람을 불쌍히 여기소서"</p>
+                <p><strong>결과:</strong> <span class="highlight-prof">세리가 의롭다 하심을 받음</span></p>
+            </div>
+
+            <div class="prof-card">
+                <div class="prof-title">🔍 핵심 질문</div>
+                <p style="font-size: 1.2em; margin: 20px 0;">
+                    세리는 사이즈모어의 "기도 조건들"을 거의 충족하지 못한 것처럼 보입니다:
+                </p>
+                <ul style="line-height: 2;">
+                    <li>❌ 금식? 없음</li>
+                    <li>❌ 십일조? 언급 없음</li>
+                    <li>❌ 의로운 삶? 세리는 죄인</li>
+                    <li>❌ 자세한 간구? "불쌍히 여기소서"만</li>
+                </ul>
+                <p style="font-size: 1.1em; margin-top: 20px;">
+                    그렇다면, <strong>"효과적인 기도의 조건"</strong>이라는 생각과 이 비유를 어떻게 조화시킬 수 있습니까?
+                </p>
+            </div>
+
+            <div class="model-answer">
+                <h4>✅ 모범 답안 (통합적)</h4>
+                
+                <p><strong>핵심 통찰:</strong> 사이즈모어의 "조건"은 <span class="highlight-prof">외적 요건이 아닌 내적 자세</span>로 읽어야 함</p>
+
+                <p style="margin-top: 20px;"><strong>1) 겸손 (Humility) — 가장 근본적 조건:</strong></p>
+                <ul>
+                    <li>세리는 <strong>자기 의에 의존하지 않음</strong></li>
+                    <li>바리새인은 조건들을 "충족"했으나 <strong>교만</strong></li>
+                    <li>사이즈모어의 "깨끗한 마음"은 <span class="highlight-prof">의식된 부족함</span>일 수 있음</li>
+                </ul>
+
+                <p style="margin-top: 20px;"><strong>2) 믿음 (Faith) — 하나님께 의존:</strong></p>
+                <ul>
+                    <li>세리는 <strong>오직 하나님의 자비</strong>만 의지</li>
+                    <li>조건 충족 = 하나님 의존이 아니라 <strong>자기 성취</strong>일 위험</li>
+                </ul>
+
+                <p style="margin-top: 20px;"><strong>3) 조건의 재해석:</strong></p>
+                <ul>
+                    <li>사이즈모어: 조건들은 <strong>은혜를 받기 위한 준비</strong></li>
+                    <li>그러나 조건 자체가 <strong>공로</strong>가 되어선 안 됨</li>
+                    <li><span class="highlight-prof">역설:</span> 조건은 필요하지만, 조건 의식이 장애물</li>
+                </ul>
+
+                <p style="margin-top: 20px;"><strong>4) 두 관점 통합:</strong></p>
+                <table style="margin: 20px 0;">
+                    <tr>
+                        <th>사이즈모어</th>
+                        <th>이 비유</th>
+                        <th>통합</th>
+                    </tr>
+                    <tr>
+                        <td>조건 필요</td>
+                        <td>세리는 조건 결여</td>
+                        <td><strong>진정한 조건 = 겸손·믿음</strong></td>
+                    </tr>
+                    <tr>
+                        <td>깨끗한 손</td>
+                        <td>세리는 죄인</td>
+                        <td><strong>깨끗함 = 회개하는 마음</strong></td>
+                    </tr>
+                    <tr>
+                        <td>의로운 삶</td>
+                        <td>바리새인의 의</td>
+                        <td><strong>의는 선물, 성취 아님</strong></td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="pedagogy-box">
+                <h4>🎓 교수법 팁</h4>
+                
+                <p><strong>역할극 (Role-Play):</strong></p>
+                <ul>
+                    <li>한 학생: 사이즈모어 변호 ("조건 필요하다!")</li>
+                    <li>한 학생: 세리 비유 강조 ("은혜만으로!")</li>
+                    <li>나머지: 중재자 ("둘 다 진리")</li>
+                </ul>
+
+                <p style="margin-top: 20px;"><strong>질문 시퀀스:</strong></p>
+                <ol style="line-height: 2;">
+                    <li>"바리새인의 무엇이 문제였나?" → <strong>교만</strong></li>
+                    <li>"세리의 무엇이 받아들여졌나?" → <strong>겸손·의존</strong></li>
+                    <li>"그렇다면 '조건'의 의미는?" → <strong>자세, 성품</strong></li>
+                    <li>"사이즈모어는 틀렸나?" → <strong>NO, 재해석 필요</strong></li>
+                </ol>
+            </div>
+
+            <div class="discussion-prompt">
+                <h4>💬 심화 토론</h4>
+                <p><strong>Q:</strong> "나는 조건 충족했으니 응답받을 자격 있다"는 생각의 위험은?</p>
+                <p><strong>Bridge:</strong> 은혜와 책임의 <strong>역설</strong>
+                    — 우리는 조건을 갖추려 <strong>노력</strong>하되, 그것에 <strong>의존하지 않음</strong>
+                </p>
+            </div>
+
+            <div class="warning-prof">
+                <h4>⚠️ 주의: 양극단 경계</h4>
+                <ul>
+                    <li>❌ <strong>극단 1:</strong> "조건 필요 없다" (방종주의)</li>
+                    <li>❌ <strong>극단 2:</strong> "조건 다 갖춰야" (율법주의)</li>
+                    <li>✅ <strong>균형:</strong> 조건은 <strong>은혜 받는 자세</strong>를 형성, 공로 아님</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 해석학 질문들 -->
+        <div id="hermeneutics" class="section">
+            <h2>🌍 해석학 질문 모범 답안</h2>
+
+            <!-- 해석학 1 -->
+            <div class="prof-card">
+                <div class="prof-title">🎭 해석학 질문 1: "아래로부터의 기도"와 깨끗한 마음</div>
+                
+                <div class="model-answer">
+                    <h4>✅ 모범 답안</h4>
+                    
+                    <p><strong>핵심:</strong> 밀리오레의 "아래로부터의 기도"와 사이즈모어의 "깨끗한 마음"은 <span class="highlight-prof">모순이 아닌 보완</span></p>
+
+                    <p style="margin-top: 20px;"><strong>A) "깨끗한 마음" 재정의:</strong></p>
+                    <ul>
+                        <li><strong>아니다:</strong> 완벽한 도덕 상태</li>
+                        <li><strong>그렇다:</strong> <span class="highlight-prof">진실한 마음</span> (honesty)</li>
+                        <li>시편 탄식들은 분노·절망 표현하지만 <strong>정직함</strong></li>
+                    </ul>
+
+                    <p style="margin-top: 20px;"><strong>B) 성경적 근거:</strong></p>
+                    <ul>
+                        <li><strong>시편 22:1:</strong> "나의 하나님, 나의 하나님, 어찌 나를 버리셨나이까?"</li>
+                        <li><strong>욥기:</strong> 욥의 거친 항변 → 하나님이 인정하심</li>
+                        <li><strong>마 27:46:</strong> 예수님의 십자가 부르짖음</li>
+                    </ul>
+
+                    <p style="margin-top: 20px;"><strong>C) 통합적 이해:</strong></p>
+                    <ul>
+                        <li>"깨끗한 마음" = <span class="highlight-prof">가식 없는 마음</span></li>
+                        <li>분노·상처를 <strong>감추지 않고</strong> 하나님께 쏟아냄</li>
+                        <li>이것이 진정한 <strong>순수함</strong> (purity)</li>
+                    </ul>
+
+                    <p style="margin-top: 20px;"><strong>D) 정의(Justice) 관점:</strong></p>
+                    <ul>
+                        <li>억압받는 자가 <strong>"깨끗하게" 기도하라</strong>는 요구 = 2차 억압</li>
+                        <li>밀리오레: 가난한 자의 기도가 <strong>교회를 가르침</strong></li>
+                        <li>하나님은 <span class="highlight-prof">거친 진실</span>을 원하심 (not 종교적 포장)</li>
+                    </ul>
+                </div>
+
+                <div class="pedagogy-box">
+                    <h4>🎓 교수법 팁</h4>
+                    <p><strong>개인 성찰 질문:</strong></p>
+                    <ul>
+                        <li>"나는 하나님께 '정말로' 느끼는 것을 말하는가?"</li>
+                        <li>"아니면 '종교적으로' 포장하는가?"</li>
+                    </ul>
+                    <p><strong>⫞ Sabbath Brake:</strong> 이 질문은 취약성 요구 → 강제 공유 금지</p>
+                </div>
+            </div>
+
+            <!-- 해석학 2 -->
+            <div class="prof-card">
+                <div class="prof-title">⚖️ 해석학 질문 2: 박해 상황 속의 기도</div>
+                
+                <div class="model-answer">
+                    <h4>✅ 모범 답안 (통합적 권면)</h4>
+                    
+                    <p><strong>"이 고난받는 교회에게, 우리는 이렇게 말하고 싶습니다…"</strong></p>
+                    
+                    <blockquote style="font-size: 1.1em; margin: 20px 0;">
+                        "여러분의 기도는 들리고 있습니다. 응답이 없는 것처럼 보이지만, 하나님은 여러분과 함께 고통 가운데 계십니다. 
+                        숨은 죄를 찾기보다, <strong>정직하게 부르짖으십시오</strong>. 
+                        조건을 갖추려 애쓰되, 그것이 <strong>하나님의 사랑을 얻는 수단이 아님</strong>을 기억하십시오. 
+                        박해가 지속되어도, 그것은 하나님의 외면이 아니라 <strong>세상의 악함</strong>입니다. 
+                        기도하며 <strong>저항</strong>하고, 기도하며 <strong>견디십시오</strong>. 
+                        하나님의 응답은 우리가 기대한 방식과 다를 수 있지만, 그분은 <span class="highlight-prof">반드시 응답하십니다</span>."
+                    </blockquote>
+
+                    <p style="margin-top: 30px;"><strong>세 관점 통합:</strong></p>
+                    <table>
+                        <tr>
+                            <th>사이즈모어</th>
+                            <th>밀리오레</th>
+                            <th>성경적 예시</th>
+                        </tr>
+                        <tr>
+                            <td>조건 점검 (겸손, 믿음)</td>
+                            <td>정직한 탄식 허용</td>
+                            <td>다니엘 3장 (불 속에서도)</td>
+                        </tr>
+                        <tr>
+                            <td>지속적 기도</td>
+                            <td>하나님의 임재 신뢰</td>
+                            <td>히브리서 11장 (믿음의 증인들)</td>
+                        </tr>
+                        <tr>
+                            <td>공동체 기도</td>
+                            <td>함께 부르짖음</td>
+                            <td>행 12장 (베드로 구출)</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="pedagogy-box">
+                    <h4>🎓 교수법 팁</h4>
+                    <p><strong>역사적 예시 활용:</strong></p>
+                    <ul>
+                        <li>초대교회 박해</li>
+                        <li>한국교회 일제강점기</li>
+                        <li>북한 지하교회</li>
+                    </ul>
+                    <p><strong>질문:</strong> "그들은 응답을 '어떻게' 경험했을까?"</p>
+                </div>
+
+                <div class="warning-prof">
+                    <h4>⚠️ 피해야 할 답변</h4>
+                    <ul>
+                        <li>❌ "숨은 죄가 있어서 응답 안 받는다" (victim blaming)</li>
+                        <li>❌ "믿음이 부족하다" (2차 가해)</li>
+                        <li>❌ "다 하나님 뜻이다" (고난 정당화)</li>
+                    </ul>
+                    <p><strong>대신:</strong> "하나님은 함께 고통받으시며, 최종 승리를 약속하신다"</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 교수법 섹션 -->
+        <div id="pedagogy" class="section">
+            <h2>🎓 교수법 가이드</h2>
+
+            <div class="prof-card">
+                <div class="prof-title">👥 소그룹 역할 관리</div>
+                
+                <p><strong>4 역할 명확화:</strong></p>
+                <ol style="line-height: 2; margin: 20px 0;">
+                    <li><strong>본문 분석가:</strong> "본문이 <em>실제로</em> 말하는 것은?"</li>
+                    <li><strong>맥락 해석자:</strong> "역사·문학적 상황은?"</li>
+                    <li><strong>신학 연결자:</strong> "더 큰 신학 주제와의 연결은?"</li>
+                    <li><strong>비판적 질문자:</strong> "가장 어려운 질문/긴장은?"</li>
+                </ol>
+
+                <p><strong>⚠️ 주의:</strong> 비판적 질문자가 <strong>파괴적</strong>이 아닌 <strong>건설적</strong> 비판하도록</p>
+            </div>
+
+            <div class="prof-card">
+                <div class="prof-title">🔄 긴장 관리 전략</div>
+                
+                <p><strong>상황:</strong> 학생들이 "조건 vs 은혜" 중 하나만 옹호</p>
+                
+                <p><strong>교수 개입:</strong></p>
+                <blockquote>
+                    "여러분이 선택한 입장은 진리의 <strong>일부</strong>를 담고 있습니다. 
+                    이제 반대편 입장이 담고 있는 진리는 무엇인지 찾아봅시다."
+                </blockquote>
+
+                <p><strong>Polarity Mapping:</strong></p>
+                <table style="margin: 20px 0;">
+                    <tr>
+                        <th>조건 강조 시 장점</th>
+                        <th>조건 강조 시 위험</th>
+                    </tr>
+                    <tr>
+                        <td>책임감, 훈련, 거룩 추구</td>
+                        <td>율법주의, 교만, 정죄감</td>
+                    </tr>
+                    <tr>
+                        <th>은혜 강조 시 장점</th>
+                        <th>은혜 강조 시 위험</th>
+                    </tr>
+                    <tr>
+                        <td>자유, 회복, 하나님 사랑 경험</td>
+                        <td>방종, 책임 회피, 거룩 경시</td>
+                    </tr>
+                </table>
+
+                <p><strong>결론:</strong> "둘 다 필요합니다. 이것이 <span class="highlight-prof">거룩한 긴장</span>입니다."</p>
+            </div>
+
+            <div class="justice-check">
+                <h4>🛡️ 취약한 학생 보호</h4>
+                
+                <p><strong>위험 신호 인식:</strong></p>
+                <ul>
+                    <li>"나는 기도해도 응답 못 받는다" → <strong>정죄감</strong></li>
+                    <li>"조건 다 갖췄는데 왜?" → <strong>신앙 위기</strong></li>
+                    <li>"기도해봤자…" → <strong>좌절/분노</strong></li>
+                </ul>
+
+                <p><strong>교수 대응:</strong></p>
+                <ul>
+                    <li>✅ 개인적으로 접근 (수업 후)</li>
+                    <li>✅ "당신의 경험은 타당합니다" 인정</li>
+                    <li>✅ "함께 씨름합시다" 초대</li>
+                    <li>❌ "그냥 믿어" 강요 금지</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 평가 섹션 -->
+        <div id="assessment" class="section">
+            <h2>📊 평가 루브릭</h2>
+
+            <div class="prof-card">
+                <div class="prof-title">📝 평가 구성 (제안)</div>
+                
+                <table>
+                    <tr>
+                        <th>항목</th>
+                        <th>비중</th>
+                        <th>평가 초점</th>
+                    </tr>
+                    <tr>
+                        <td>Interactive App 완성도</td>
+                        <td>20%</td>
+                        <td>성실한 참여 (정답 여부 X)</td>
+                    </tr>
+                    <tr>
+                        <td>소그룹 역할 수행</td>
+                        <td>20%</td>
+                        <td>맡은 역할 충실도</td>
+                    </tr>
+                    <tr>
+                        <td>개인 종합 (3문장)</td>
+                        <td>30%</td>
+                        <td>통합·긴장·적용의 깊이</td>
+                    </tr>
+                    <tr>
+                        <td>최종 성찰 에세이</td>
+                        <td>30%</td>
+                        <td>신학적 씨름의 흔적</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="prof-card">
+                <div class="prof-title">🎯 "개인 종합" 평가 기준</div>
+                
+                <p><strong>3문장 평가:</strong></p>
+                <ol style="line-height: 2; margin: 20px 0;">
+                    <li><strong>통합 (Integration):</strong> 두 관점을 <strong>피상적이 아닌 깊이 있게</strong> 연결했는가?</li>
+                    <li><strong>긴장 (Tension):</strong> 해결되지 않은 긴장을 <strong>정직하게</strong> 인정했는가?</li>
+                    <li><strong>적용 (Application):</strong> <strong>구체적·실행 가능</strong>한 변화를 제시했는가?</li>
+                </ol>
+
+                <p><strong>우수 답변 예시:</strong></p>
+                <blockquote>
+                    <p><strong>통합:</strong> "사이즈모어의 조건들은 기도의 자세를 형성하는 훈련이고, 밀리오레의 은혜는 그 훈련이 공로가 되지 않도록 막는 안전장치다. 둘은 상호보완적이다."</p>
+                    <p><strong>긴장:</strong> "그러나 여전히, 조건을 갖췄는데도 응답받지 못할 때의 고통을 어떻게 설명할지는 모르겠다."</p>
+                    <p><strong>적용:</strong> "나는 매일 아침 기도할 때, 먼저 침묵으로 하나님의 임재를 인식한 후 (조건=준비), 내 연약함을 고백하며 시작하겠다 (은혜)."</p>
+                </blockquote>
+
+                <p><strong>미흡 답변 예시:</strong></p>
+                <blockquote style="border-left-color: #c62828;">
+                    <p>"조건도 중요하고 은혜도 중요하다. 둘 다 필요하다. 나는 더 열심히 기도하겠다."</p>
+                    <p style="color: #c62828;"><strong>문제:</strong> 피상적, 긴장 회피, 구체성 결여</p>
+                </blockquote>
+            </div>
+
+            <div class="warning-prof">
+                <h4>⚠️ 평가 시 주의사항</h4>
+                <ul>
+                    <li>❌ "정답" 유무로 평가 금지</li>
+                    <li>✅ "씨름"의 깊이로 평가</li>
+                    <li>✅ 정직함과 취약성 존중</li>
+                    <li>✅ 학생의 기도 경험 무효화 금지</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function showSection(id) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        event.target.classList.add('active');
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
+    function toggleCollapsible(btn) {
+        btn.classList.toggle('active');
+        const content = btn.nextElementSibling;
+        if (content.style.maxHeight) {
+            content.style.maxHeight = null;
+        } else {
+            content.style.maxHeight = content.scrollHeight + 'px';
+        }
+    }
+
+    window.addEventListener('load', function() {
+        console.log('Prayer Professor\'s Guide loaded');
+    });
+</script>
+```
+
+</body>
+</html>
